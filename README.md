@@ -22,6 +22,24 @@ flowchart LR
     SEARCH[Medicine search] --> DB
 ```
 
+## Public sample in this repository
+
+A sanitized, runnable sample of the pipeline — synthetic prescription text and medicine data only, no patient data:
+
+- [`src/pipeline_demo.py`](src/pipeline_demo.py) — structured extraction from a synthetic OCR transcript, medication matching against indexed SQLite, bilingual Arabic/English results, and flagging of unmatched medicines instead of guessing.
+- [`data/synthetic_medicines.csv`](data/synthetic_medicines.csv) — 8-row synthetic medicine index (English/Arabic names, strengths, forms).
+- [`docs/data-pipeline.md`](docs/data-pipeline.md) — reproducible setup and the CSV/JSON → indexed SQLite migration behind the 20–40x search improvement.
+- [`tests/test_pipeline_demo.py`](tests/test_pipeline_demo.py) — tests for extraction, matching, no-match flagging, and bilingual search.
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — CI runs the tests and demo on every push.
+
+Run it yourself:
+
+```bash
+python -m src.pipeline_demo
+```
+
+In production, Tesseract OCR and LLM extraction feed the same validated record shape, and the index holds 18,000+ medicines.
+
 ## My contribution
 
 Frontend development, AI integration, and Python engineering — including the bilingual user experience, OCR/LLM pipeline integration, and the data-layer migration that made search 20–40x faster.
